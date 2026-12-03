@@ -33,7 +33,8 @@ python -m pytest
 ```
 
 # TODO
-- [ ] parsing_tool/manual_parsing.py 
+- [x] parsing_tool/manual_parsing.py 
 - [ ] config for timezone 
 - [ ] parsing_tool/get_curr_info inserting in separate block
+- [ ] logs in parsing tool 
 
