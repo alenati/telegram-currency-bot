@@ -31,7 +31,7 @@ All the code related to the parsing is in /parsing_tool directory.
 ### Manual Parsing
 To run parsing manually (from project root):
 ``` sh
-python3 -m parsing_tool.manual_parsing [MONTH/DAY] --period [PERIOD]   
+python3 -m parsing_tool.manual [MONTH/DAY] --period [PERIOD]   
 ```
 You have two options of parsing:
 1. To parse all month
@@ -42,10 +42,10 @@ By default the script will parse current month/day.
 
 Examples of running:
 ``` sh
-python3 -m parsing_tool.manual_parsing month --period 03-2020   #parse all in March 2020
-python3 -m parsing_tool.manual_parsing day --period 03-03-2020  # parse 03.03.2020
-python3 -m parsing_tool.manual_parsing month    # parse current month
-python3 -m parsing_tool.manual_parsing day  # parse current day
+python3 -m parsing_tool.manual month --period 03-2020   #parse all in March 2020
+python3 -m parsing_tool.manual day --period 03-03-2020  # parse 03.03.2020
+python3 -m parsing_tool.manual month    # parse current month
+python3 -m parsing_tool.manual day  # parse current day
 ```
 
 ### cron job 
