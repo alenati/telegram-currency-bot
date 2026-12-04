@@ -61,7 +61,7 @@ python -m pytest
 # TODO: README upd after every change 
 - [x] parsing_tool/manual_parsing.py (high)
 - [ ] config for timezone (mid)
-- [ ] parsing_tool/get_curr_info inserting in separate block (high)
+- [x] parsing_tool/get_curr_info inserting in separate block (high)
 - [ ] logs in parsing tool (high)
 - [ ] cron job (low)
 - [ ] parsing tests (high)
