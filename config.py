@@ -1,6 +1,7 @@
 from dotenv import load_dotenv
 import os 
 
+
 load_dotenv()
 
 class Config:
@@ -22,5 +23,7 @@ class Config:
     LOGS=os.getenv("LOGS","true")
 
     RETRIES=os.getenv("RETRIES")
+
+    TIMEZONE=os.getenv("TIMEZONE")
 
 config = Config()

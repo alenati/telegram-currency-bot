@@ -60,7 +60,7 @@ python -m pytest
 
 # TODO: README upd after every change 
 - [x] parsing_tool/manual_parsing.py (high)
-- [ ] config for timezone (mid)
+- [x] config for timezone (mid) + pytz deprecated, ZoneInfo added
 - [x] parsing_tool/get_curr_info inserting in separate block (high)
 - [ ] logs in parsing tool (high)
 - [ ] cron job (low)

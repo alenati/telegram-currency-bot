@@ -6,9 +6,13 @@ import functions
 import states
 from aiogram.types import ReplyKeyboardMarkup
 import buttonlist
-import pytz
 from datetime import datetime
 from translator import Translate
+from zoneinfo import ZoneInfo
+from config import Config
+
+
+
 
 router_commands = Router()
 translator = Translate()
@@ -55,8 +59,10 @@ async def generate_graph(message: types.Message, state: FSMContext):
 
 @router_commands.message(Command("today"))
 async def today (message: types.Message):
-    moscow_tz = pytz.timezone('Europe/Moscow')
+
+    moscow_tz=ZoneInfo(Config.TIMEZONE)
     moscow_time = datetime.now(moscow_tz)
+
 
     last_dates = await functions.get_last_date()
     last_date_li = last_dates[0]

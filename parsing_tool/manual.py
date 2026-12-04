@@ -1,11 +1,13 @@
 from parsing_tool.get_curr_info import parsing_entrypoint
 import click 
 from datetime import datetime
-import pytz
+from zoneinfo import ZoneInfo
+from config import Config
 
 
-moscow_tz = pytz.timezone('Europe/Moscow')
+moscow_tz=ZoneInfo(Config.TIMEZONE)
 now = datetime.now(moscow_tz).date()
+
 
 @click.group()
 def parse():

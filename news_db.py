@@ -4,10 +4,11 @@ from config import news_api_key, news_url
 import asyncio
 from datetime import timedelta, datetime
 import requests
-import pytz
 from io import BytesIO
 from googletrans import Translator
 from aiogram.types import BufferedInputFile
+from config import Config
+from zoneinfo import ZoneInfo
 
 client = MongoClient(client_uri)
 db = client[db_name]
@@ -39,8 +40,9 @@ async def get_and_update():
                 published_raw.replace("Z", "+00:00")
             )
 
-            moscow_tz = pytz.timezone('Europe/Moscow')
+            moscow_tz=ZoneInfo(Config.TIMEZONE)
             now = datetime.now(moscow_tz).date()
+
             date = datetime(
                 now.year,
                 now.month,

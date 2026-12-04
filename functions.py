@@ -12,7 +12,8 @@ from db_connection import connect
 from states import CurrState, LangState
 from aiogram.fsm.state import State, StatesGroup
 from aiogram.fsm.context import FSMContext
-import pytz
+from config import Config
+from zoneinfo import ZoneInfo
 
 async def generate_txt_file(date, text):
     buffer = BytesIO()
@@ -41,8 +42,9 @@ async def get_language_and_period(state: FSMContext):
 
     if period == "today":
 
-        moscow_tz = pytz.timezone('Europe/Moscow')
+        moscow_tz=ZoneInfo(Config.TIMEZONE)
         now = datetime.now(moscow_tz).date()
+
         date = datetime(
             now.year,
             now.month,
