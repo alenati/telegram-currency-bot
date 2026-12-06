@@ -62,7 +62,7 @@ python -m pytest
 - [x] parsing_tool/manual_parsing.py (high)
 - [x] config for timezone (mid) + pytz deprecated, ZoneInfo added
 - [x] parsing_tool/get_curr_info inserting in separate block (high)
-- [ ] logs in parsing tool (high)
+- [x] logs in parsing tool (high)
 - [ ] cron job (low)
-- [ ] parsing tests (high)
+- [x] parsing tests (high)
 - [ ] more options of parsing, e.g. range, year etc. (mid)

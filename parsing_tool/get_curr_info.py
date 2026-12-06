@@ -3,33 +3,56 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, date
 import calendar
 from parsing_tool.db_connection_sync import connect 
+import logging
 
 
 def open_connection():
     try:
         connection = connect()
+        logging.info("[CONNECTION] Open Sucessful")
         return connection
         
-    except Exception as ex:
-            print("Error: ", ex)
+    except:
+        logging.error("[CONNECTION] Failed")
+        return None
+
+
    
 def insert(connection, query, data):
     with connection.cursor() as cursor:
-        cursor.execute(query , data)
-        connection.commit()
+        try:
+            cursor.execute(query , data)
+            logging.info(f"[DATABASE] Execution Successful Date: {data[3]} Currency: {data[0]}")
+        except:
+            logging.info("[DATABASE] Execution Failed")
+
+        try:
+            connection.commit()
+            logging.info("[DATABASE] Commit Successful")
+        except:
+            logging.info("[DATABASE] Commit Failed")
 
 def close_connection(connection):
     if connection:
-        connection.close()
-        print("Connection Closed") 
+        try: 
+            connection.close()
+            logging.info("[DATABASE] Connection closed SUCCESSFUL")
+        except:
+            logging.info("[DATABASE] Connection closed FAILED")
+
 
 def get_day_data(connection, d: date | None = None):
     api_date = d.strftime("%d/%m/%Y")
     link = f"http://www.cbr.ru/scripts/XML_daily.asp?date_req={api_date}"
 
-    resp = requests.get(link)
-    resp.raise_for_status()
-    root = ET.fromstring(resp.content)
+    try:
+        resp = requests.get(link)
+        resp.raise_for_status()
+        root = ET.fromstring(resp.content)
+        logging.info("[API] Data request Successful")
+    except:
+        logging.error("[API] Data request Failed")
+        return
 
     date_value = root.attrib.get("Date")
     db_date = datetime.strptime(date_value, "%d.%m.%Y").date().isoformat()
@@ -52,7 +75,14 @@ def get_day_data(connection, d: date | None = None):
         
 # mode = T/F; T = day, F = month
 def parsing_entrypoint(mode: bool, day=None, month=None, year=None):
+    
     connection = open_connection()
+
+    if connection is None:
+        logging.error("[FAILURE] Due to error")
+        return
+
+
     if mode is True:
         if day is None:
             d = date.today()
