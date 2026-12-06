@@ -18,9 +18,12 @@ router_commands = Router()
 translator = Translate()
 
 @router_commands.message(Command("start"))
-async def start(message: types.Message):
+async def start(message: types.Message, state: FSMContext):
+    await state.set_state(states.CurrState.start)
     answer = translator.get("greetings")
-    await message.answer(answer)
+    lang_keyboard = await functions.get_lang_keyboard()
+    await message.answer(answer, reply_markup=lang_keyboard)
+    
 
 @router_commands.message(Command("help"))
 async def help(message:types.Message):

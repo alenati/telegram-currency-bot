@@ -13,6 +13,7 @@ from logging_config import setup_logger
 import asyncio
 from aiogram import Bot,Dispatcher
 from config import Config
+from translator import Translate
 
 
 
@@ -39,6 +40,7 @@ async def main():
     tg_api_key = Config.TG_API_KEY
     bot = Bot(token = tg_api_key)
     dp = Dispatcher()
+    dp.message.outer_middleware(Translate())
     dp.include_router(router_commands)
     dp.include_router(router_news)
     dp.include_router(router_donate)

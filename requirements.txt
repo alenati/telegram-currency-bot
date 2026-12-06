@@ -3,3 +3,4 @@ aiogram
 python-dotenv
 pytest-asyncio
 click # only for manual parsing
+cachetools

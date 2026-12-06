@@ -9,6 +9,7 @@ class CurrState(StatesGroup):
     date_news = State()
     month_news = State()
     random_news = State()
+    start = State()
 
 class LangState(StatesGroup):
     en = State()

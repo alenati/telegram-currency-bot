@@ -66,3 +66,6 @@ python -m pytest
 - [ ] cron job (low)
 - [x] parsing tests (high)
 - [ ] more options of parsing, e.g. range, year etc. (mid)
+- [ ] news correct
+- [ ] list of currencies codes
+- [ ] starting config for every user, e.g. language, notifications

@@ -62,6 +62,10 @@ buttons = [
 
         ]
 
+lang_buttons = [
+            [KeyboardButton(text="en")],
+            [KeyboardButton(text="ru")],
+            [KeyboardButton(text="sk")]]
 
 def get_currencies():
     connection = psycopg2.connect(

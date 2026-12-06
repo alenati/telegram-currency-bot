@@ -10,8 +10,11 @@ router_generic = Router()
 @router_generic.message()
 async def handle_messages(message:types.Message, state: FSMContext):
     current_state = await state.get_state()
-
-    if current_state == states.CurrState.view.state:
+    if current_state == states.CurrState.start:
+        lang = re.search(r'[a-z]{2}', message.text).group()
+        await functions.update_lang(message.from_user.id, lang)
+        
+    elif current_state == states.CurrState.view.state:
         curr_code = re.search(r'[A-Z]{3}', message.text).group()
         curr_num = (await functions.get_curr_num(curr_code))[0]['currency_num']
         subs_num = (await  functions.get_num_subscribers(curr_num))[0]['num_subscribers']
@@ -67,7 +70,7 @@ async def handle_messages(message:types.Message, state: FSMContext):
             caption=f"График курса {curr_code}"
         )
 
-    if current_state in (states.CurrState.view, states.CurrState.subs, states.CurrState.unsubs, states.CurrState.graph):
+    if current_state in (states.CurrState.view, states.CurrState.subs, states.CurrState.unsubs, states.CurrState.graph, states.CurrState.start):
         await state.clear()
 
 

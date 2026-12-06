@@ -4,7 +4,7 @@ import matplotlib
 import matplotlib.pyplot as plt
 from io import BytesIO
 from datetime import datetime, timedelta
-from buttonlist import buttons
+from buttonlist import buttons, lang_buttons
 import re
 from aiogram.types import BufferedInputFile
 import asyncpg
@@ -272,6 +272,16 @@ async def unsubcribe(user_id, currency_num):
         #     print("connection closed")
         pass
 
+async def update_lang(user_id, lang):
+    try:
+        connection = await connect()
+        query = """
+        update users set lang = $1 where user_id = $2
+        """
+        await connection.fetch(query,lang,user_id )
+    except:
+        pass
+
 async def get_subscription_list(user_id):
     try:
         connection = await connect()
@@ -324,6 +334,24 @@ async def get_custom_keyboard(user_id, param):
     )
 
     return new_keyboard
+
+async def get_lang_keyboard():
+    lang_keyboard = ReplyKeyboardMarkup(
+        keyboard= lang_buttons,
+        resize_keyboard=True,
+        one_time_keyboard=True
+    )
+    return lang_keyboard
+
+
+async def get_user_lang(user_id):
+    connection = await connect()
+    query = """
+    select lang from user where user_id = $1"""
+    result = await connection.fetch(query, user_id)
+    return result
+
+        
 
 async def get_graph(dates, rates, unit, curr_code):
         
