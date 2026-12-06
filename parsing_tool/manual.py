@@ -4,10 +4,13 @@ from datetime import datetime, date
 from zoneinfo import ZoneInfo
 from config import Config
 
-timezone_string = Config.TIMEZONE
-moscow_tz=ZoneInfo(timezone_string)
-now = datetime.now(moscow_tz).date()
-
+try:
+    timezone_string = Config.TIMEZONE
+    moscow_tz=ZoneInfo(timezone_string)
+    now = datetime.now(moscow_tz).date()
+except Exception:
+    timezone = ZoneInfo("UTC")
+    now = datetime.now(timezone).date()
 
 @click.group()
 def parse():
