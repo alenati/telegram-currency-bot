@@ -1,11 +1,11 @@
 from parsing_tool.get_curr_info import parsing_entrypoint
 import click 
-from datetime import datetime
+from datetime import datetime, date
 from zoneinfo import ZoneInfo
 from config import Config
 
-
-moscow_tz=ZoneInfo(Config.TIMEZONE)
+timezone_string = Config.TIMEZONE
+moscow_tz=ZoneInfo(timezone_string)
 now = datetime.now(moscow_tz).date()
 
 
